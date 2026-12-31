@@ -21,7 +21,10 @@ export const Route = createFileRoute('/$locale/games/$gameId/download')({
       to: '/$locale/games/$gameId/download',
     })
   },
-  loader: ({ params }) => getGameDetail({ data: { id: params.gameId } }),
+  loader: ({ params }) =>
+    getGameDetail({
+      data: { id: params.gameId, locale: normalizeLocale(params.locale) },
+    }),
   headers: () => noindexHeaders,
   component: LocalizedDownloadGamePage,
 })

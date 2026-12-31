@@ -28,7 +28,10 @@ export const Route = createFileRoute('/$locale/games/$gameId/play')({
       to: '/$locale/games/$gameId/play',
     })
   },
-  loader: ({ params }) => getGameDetail({ data: { id: params.gameId } }),
+  loader: ({ params }) =>
+    getGameDetail({
+      data: { id: params.gameId, locale: normalizeLocale(params.locale) },
+    }),
   headers: ({ loaderData }) => ({
     ...noindexHeaders,
     ...(loaderData && isPspGame(loaderData) ? pspCrossOriginIsolationHeaders : {}),

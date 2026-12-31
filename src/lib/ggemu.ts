@@ -556,9 +556,10 @@ export const getRandomPlayableGame = createServerFn({ method: 'GET' })
 export const getGameDetail = createServerFn({ method: 'GET' })
   .validator((payload: GameDetailPayload) => ({
     id: payload.id,
+    locale: normalizeLocale(payload.locale),
   }))
   .handler(async ({ data }) => {
-    const params = new URLSearchParams({ id: data.id })
+    const params = new URLSearchParams({ id: data.id, locale: data.locale })
     const result = await fetchJson<GameDetailResponse>('/api/game/detail', params)
 
     return result.data
@@ -570,7 +571,7 @@ export const getGameDetailPageData = createServerFn({ method: 'GET' })
     locale: normalizeLocale(payload.locale),
   }))
   .handler(async ({ data }) => {
-    const params = new URLSearchParams({ id: data.id })
+    const params = new URLSearchParams({ id: data.id, locale: data.locale })
     const result = await fetchJson<GameDetailResponse>('/api/game/detail', params)
     const game = result.data
     const origin = getRequestUrl({ xForwardedHost: true }).origin
