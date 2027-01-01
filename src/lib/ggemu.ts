@@ -4,7 +4,6 @@ import { getRequestUrl } from '@tanstack/react-start/server'
 const API_BASE_URL = 'https://ggemu.com'
 const PAGE_SIZE = 20
 const MAX_PAGE_SIZE = 100
-const NON_GCOIN_GAME = '0'
 
 export type Locale = 'zh-CN' | 'en' | 'ja'
 export type GameSearchSort =
@@ -434,14 +433,12 @@ async function fetchRelatedGames({
   developer?: string
 }) {
   const categoryParams = new URLSearchParams({
-    is_gcoin_game: NON_GCOIN_GAME,
     limit: '8',
     page: '1',
     play_online: '1',
     sort: 'popular',
   })
   const developerParams = new URLSearchParams({
-    is_gcoin_game: NON_GCOIN_GAME,
     limit: '8',
     page: '1',
     play_online: '1',
@@ -488,7 +485,6 @@ export const searchGames = createServerFn({ method: 'GET' })
   }))
   .handler(async ({ data }) => {
     const params = new URLSearchParams({
-      is_gcoin_game: NON_GCOIN_GAME,
       page: String(data.page),
       limit: String(data.limit),
       play_online: '1',
